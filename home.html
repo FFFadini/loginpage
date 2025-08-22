@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="styles.css">
+    <title>Home</title>
+</head>
+
+<body class="area-home">
+    <div>
+        <button class="botao-menu"><i class="fa-solid fa-bars"></i></button>
+
+        <nav class="menu-lateral">
+            <ul>
+                <li>
+                    <a href="home.html">
+                        <i class="fa-solid fa-house"></i>
+                        Home
+                    </a>
+                </li>
+                <li>
+                    <a href="login.html">
+                        <i class="fa-solid fa-user"></i>
+                        Login
+                    </a>
+                </li>
+                <li>
+                    <a href="registro.html">
+                        <i class="fa-solid fa-face-smile"></i>
+                        Rigistrar
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="fundo-home"></div>
+
+        <main class="conteudo-home">
+            <h1>Bem-vindo á Home</h1>
+            <p>Esta é a página inicial do seu site.</p>
+        </main>
+    </div>
+</body>
+<script>
+  const usuario = localStorage.getItem('usuarioLogado');
+  if (usuario) {
+    document.querySelector('.conteudo-home h1').textContent = `Bem-vindo, ${usuario}!`;
+  }
+</script>
+<script src="./scripts.js"></script>
+</html>

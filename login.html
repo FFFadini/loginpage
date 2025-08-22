@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Importando o Boxicons para os ícones -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <title>Login</title>
+</head>
+
+<body class="area-registros">
+    <a href="home.html" class="voltar"> <i class='bx  bx-arrow-back'  ></i></a>  
+    <canvas class="estrelas"></canvas>
+    <div class="formulario">
+        <form id="loginForm">
+            <h1>Login</h1>
+            <div class="caixa-formulario">
+                <input type="text" id="username" placeholder="Nome de usuário" required>
+                <i class='bx bxs-user'></i>
+            </div>
+            <div class="caixa-formulario">
+                <input type="password" id="password" placeholder="Senha" required>
+                <i class='bx bxs-lock-alt'></i>
+            </div>
+
+            <div class="caixa-checkbox-esqueci">
+                <label><input type="checkbox">Lembrar</label>
+                <a href="lembrar.html">Esqueci minha senha</a>
+            </div>
+
+            <button class="botao-login" type="submit">Entrar</button> <!--O botton sendo submit, com isso ele emvia o formulario-->
+
+            <div class="link-Registro">
+                <p>Não tem uma conta? <a href="registro.html">Registrar</a> </p>
+            </div>
+        </form>
+    </div>
+    <script>
+        const canvas = document.querySelector('.estrelas');
+        const ctx = canvas.getContext('2d');
+        let w, h;
+        function resize() {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        const numStars = 200;
+        const stars = [];
+        for (let i = 0; i < numStars; i++) {
+            stars.push({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                r: Math.random() * 1.5 + 0.5,
+                speed: Math.random() * 0.5 + 0.2
+            });
+        }
+        function animate() {
+            ctx.clearRect(0, 0, w, h);
+            for (let star of stars) {
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.r, 0, 2 * Math.PI);
+                ctx.fillStyle = 'white';
+                ctx.globalAlpha = 0.8;
+                ctx.fill();
+                star.y += star.speed;
+                if (star.y > h) {
+                    star.y = 0;
+                    star.x = Math.random() * w;
+                }
+            }
+            ctx.globalAlpha = 1;
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+<script src="./scripts.js"></script>
+</html>
